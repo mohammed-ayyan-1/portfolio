@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Ayyan — Digital Marketing Freelancer</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --crimson: #8B0000;
+    --crimson-dark: #6B0000;
+    --crimson-mid: #7a0000;
+    --gold: #F5C518;
+    --gold-dark: #D4A800;
+    --white: #FFFFFF;
+    --text-light: #FFE9A0;
+    --border: rgba(245,197,24,0.25);
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--crimson-dark); color: var(--white); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+  @keyframes slideRight { from { width:0%; } to { } }
+  @keyframes pulse { 0%,100% { box-shadow:0 0 0 0 rgba(245,197,24,0.4); } 50% { box-shadow:0 0 0 12px rgba(245,197,24,0); } }
+  @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+  @keyframes shimmer { 0% { background-position:-200% center; } 100% { background-position:200% center; } }
+  @keyframes countUp { from { opacity:0; transform:scale(0.7); } to { opacity:1; transform:scale(1); } }
+  @keyframes borderGlow { 0%,100% { border-color:rgba(245,197,24,0.25); } 50% { border-color:rgba(245,197,24,0.7); } }
+  @keyframes rotateIcon { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+  @keyframes waveIn { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0% 0 0); } }
+
+  .reveal { opacity:0; transform:translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal-delay-1 { transition-delay:0.1s; }
+  .reveal-delay-2 { transition-delay:0.2s; }
+  .reveal-delay-3 { transition-delay:0.3s; }
+  .reveal-delay-4 { transition-delay:0.4s; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    background: rgba(80,0,0,0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--gold);
+    padding: 0 5%;
+    display: flex; align-items:center; justify-content:space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-decoration: none;
+    animation: fadeIn 0.8s ease;
+  }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a {
+    color: var(--text-light); text-decoration:none;
+    font-size:0.82rem; font-weight:600;
+    letter-spacing:0.08em; text-transform:uppercase;
+    transition: color 0.2s;
+    position:relative;
+  }
+  .nav-links a::after {
+    content:''; position:absolute; bottom:-4px; left:0; right:0;
+    height:2px; background:var(--gold);
+    transform:scaleX(0); transform-origin:left;
+    transition:transform 0.25s;
+  }
+  .nav-links a:hover { color:var(--gold); }
+  .nav-links a:hover::after { transform:scaleX(1); }
+  .nav-cta {
+    background:var(--gold) !important; color:var(--crimson-dark) !important;
+    padding:0.4rem 1.2rem; border-radius:3px; font-weight:700 !important;
+    animation: pulse 2.5s infinite;
+  }
+  .nav-cta::after { display:none !important; }
+  .nav-cta:hover { background:var(--gold-dark) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height:100vh; padding:100px 5% 0;
+    display:flex; align-items:center;
+    background: radial-gradient(ellipse 90% 70% at 60% 40%, rgba(139,0,0,0.8) 0%, var(--crimson-dark) 70%);
+    position:relative; overflow:hidden;
+  }
+  .hero-bg-text {
+    position:absolute; right:-3%; top:50%;
+    transform:translateY(-50%);
+    font-family:'Anton',sans-serif;
+    font-size:clamp(160px,20vw,300px);
+    color:rgba(245,197,24,0.05);
+    pointer-events:none; user-select:none;
+    line-height:1; animation: float 6s ease-in-out infinite;
+  }
+  .hero-inner { max-width:680px; animation: fadeUp 0.9s ease both; }
+  .hero-eyebrow {
+    font-family:'Space Mono',monospace; font-size:0.75rem;
+    color:var(--gold); letter-spacing:0.22em; text-transform:uppercase;
+    margin-bottom:1.2rem; display:flex; align-items:center; gap:0.8rem;
+  }
+  .hero-eyebrow-line { display:block; width:36px; height:2px; background:var(--gold); }
+  h1.hero-name {
+    font-family:'Anton',sans-serif;
+    font-size:clamp(3rem,8.5vw,6.5rem);
+    color:var(--gold); line-height:0.92;
+    letter-spacing:1px; margin-bottom:1rem;
+    text-shadow:4px 4px 0 rgba(0,0,0,0.35);
+    background: linear-gradient(135deg,#F5C518 0%,#FFE566 50%,#D4A800 100%);
+    background-size:200% auto;
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    background-clip:text;
+    animation: shimmer 3s linear infinite;
+  }
+  .hero-title {
+    font-size:clamp(1rem,2.3vw,1.35rem);
+    font-weight:700; color:var(--text-light);
+    margin-bottom:1.5rem;
+  }
+  .hero-desc {
+    font-size:0.97rem; color:rgba(255,255,255,0.78);
+    line-height:1.75; max-width:500px; margin-bottom:2.4rem;
+  }
+  .hero-stats { display:flex; gap:2.5rem; margin-bottom:2.5rem; flex-wrap:wrap; }
+  .stat { display:flex; flex-direction:column; }
+  .stat-num {
+    font-family:'Anton',sans-serif; font-size:2.6rem;
+    color:var(--gold); line-height:1;
+    animation: countUp 0.8s ease both;
+  }
+  .stat-label {
+    font-size:0.72rem; color:var(--text-light);
+    font-weight:600; letter-spacing:0.06em;
+    text-transform:uppercase; margin-top:0.2rem;
+  }
+  .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+  .btn-primary {
+    background:var(--gold); color:var(--crimson-dark);
+    padding:0.88rem 2rem; font-weight:700; font-size:0.88rem;
+    letter-spacing:0.06em; text-transform:uppercase;
+    text-decoration:none; border-radius:3px; border:none; cursor:pointer;
+    transition:background 0.2s, transform 0.2s, box-shadow 0.2s;
+    display:inline-flex; align-items:center; gap:0.5rem;
+    animation: pulse 2.5s infinite;
+  }
+  .btn-primary:hover { background:var(--gold-dark); transform:translateY(-3px); box-shadow:0 8px 24px rgba(245,197,24,0.3); animation:none; }
+  .btn-outline {
+    border:2px solid var(--gold); color:var(--gold);
+    padding:0.86rem 1.8rem; font-weight:700; font-size:0.88rem;
+    letter-spacing:0.06em; text-transform:uppercase;
+    text-decoration:none; border-radius:3px;
+    transition:background 0.2s, color 0.2s, transform 0.2s;
+    display:inline-block;
+  }
+  .btn-outline:hover { background:var(--gold); color:var(--crimson-dark); transform:translateY(-3px); }
+
+  /* ── SECTIONS ── */
+  section { padding:88px 5%; }
+  .alt-bg { background:var(--crimson-mid); }
+  .dark-bg { background:var(--crimson-dark); }
+  .base-bg { background:var(--crimson); }
+
+  .section-label {
+    font-family:'Space Mono',monospace; font-size:0.72rem;
+    color:var(--gold); letter-spacing:0.22em; text-transform:uppercase;
+    margin-bottom:0.6rem; display:flex; align-items:center; gap:0.7rem;
+  }
+  .section-label::after {
+    content:''; display:block; height:1px; flex:1;
+    background:var(--border); max-width:80px;
+  }
+  h2.section-title {
+    font-family:'Anton',sans-serif;
+    font-size:clamp(2rem,4vw,3rem);
+    color:var(--gold); margin-bottom:0.6rem; line-height:1;
+  }
+  .section-sub {
+    color:rgba(255,255,255,0.7); font-size:0.95rem;
+    line-height:1.65; max-width:520px; margin-bottom:3rem;
+  }
+
+  /* ── SVG ICONS ── */
+  .icon-wrap {
+    width:48px; height:48px; margin-bottom:1.2rem;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .icon-wrap svg { width:100%; height:100%; }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    border:1.5px solid var(--border);
+  }
+  .service-card {
+    background:var(--crimson-dark);
+    padding:2rem 1.8rem;
+    border:1.5px solid var(--border);
+    position:relative; overflow:hidden;
+    transition:background 0.25s, transform 0.25s;
+  }
+  .service-card::before {
+    content:''; position:absolute; top:0; left:0;
+    width:0; height:3px; background:var(--gold);
+    transition:width 0.4s ease;
+  }
+  .service-card:hover { background:rgba(139,0,0,0.8); transform:translateY(-3px); }
+  .service-card:hover::before { width:100%; }
+  .service-card:hover .icon-wrap svg { animation:rotateIcon 0.6s ease; }
+  .service-title {
+    font-family:'Anton',sans-serif; font-size:1.25rem;
+    color:var(--gold); margin-bottom:0.5rem; letter-spacing:0.5px;
+  }
+  .service-desc { font-size:0.87rem; color:rgba(255,255,255,0.75); line-height:1.65; }
+  .service-tags { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:1rem; }
+  .tag {
+    background:rgba(245,197,24,0.1);
+    border:1px solid rgba(245,197,24,0.3);
+    color:var(--gold); padding:0.2rem 0.6rem;
+    font-size:0.7rem; font-family:'Space Mono',monospace;
+    letter-spacing:0.05em; border-radius:2px;
+  }
+
+  /* ── RESULTS ── */
+  .results-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+    gap:0;
+    border:1.5px solid var(--border);
+  }
+  .result-card {
+    padding:2.5rem 1.8rem; text-align:center;
+    border:1px solid var(--border);
+    transition:background 0.25s;
+    position:relative; overflow:hidden;
+  }
+  .result-card::after {
+    content:''; position:absolute; bottom:0; left:50%;
+    transform:translateX(-50%);
+    width:0; height:3px; background:var(--gold);
+    transition:width 0.4s;
+  }
+  .result-card:hover { background:rgba(245,197,24,0.06); }
+  .result-card:hover::after { width:80%; }
+  .result-num {
+    font-family:'Anton',sans-serif; font-size:3.2rem;
+    color:var(--gold); display:block; line-height:1;
+  }
+  .result-unit { font-size:1.8rem; }
+  .result-label { color:rgba(255,255,255,0.8); font-size:0.85rem; font-weight:600; margin-top:0.5rem; display:block; }
+
+  /* ── ABOUT ── */
+  .about-inner {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:5rem; align-items:center;
+  }
+  .about-text p { color:rgba(255,255,255,0.8); font-size:0.95rem; line-height:1.8; margin-bottom:1rem; }
+  .about-text strong { color:var(--gold); }
+  .about-highlights { margin-top:2rem; display:flex; flex-direction:column; gap:0; }
+  .highlight {
+    display:flex; align-items:flex-start; gap:1rem;
+    border-left:3px solid var(--gold); padding:0.9rem 1rem;
+    border-bottom:1px solid var(--border);
+    transition:background 0.2s;
+  }
+  .highlight:last-child { border-bottom:none; }
+  .highlight:hover { background:rgba(245,197,24,0.06); }
+  .highlight-icon { flex-shrink:0; margin-top:2px; width:22px; height:22px; }
+  .highlight-icon svg { width:100%; height:100%; }
+  .highlight-text { font-size:0.87rem; color:rgba(255,255,255,0.85); line-height:1.55; }
+  .highlight-text strong { color:var(--gold); display:block; margin-bottom:0.15rem; }
+  .skills-box { background:var(--crimson-dark); border:1.5px solid var(--border); padding:2.5rem; }
+  .skills-title { font-family:'Anton',sans-serif; font-size:1.5rem; color:var(--gold); margin-bottom:1.8rem; }
+  .skill-row { margin-bottom:1.3rem; }
+  .skill-row-label {
+    display:flex; justify-content:space-between;
+    font-size:0.8rem; font-weight:600;
+    color:var(--text-light); text-transform:uppercase;
+    letter-spacing:0.05em; margin-bottom:0.4rem;
+  }
+  .skill-bar { height:5px; background:rgba(255,255,255,0.1); }
+  .skill-fill {
+    height:100%;
+    background:linear-gradient(90deg,var(--gold-dark),var(--gold));
+    width:0; transition:width 1.2s ease;
+  }
+  .skill-fill.animated { }
+
+  /* ── PROCESS ── */
+  .process-steps {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    border:1.5px solid var(--border);
+  }
+  .process-step {
+    padding:2rem 1.5rem;
+    border-right:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    position:relative; overflow:hidden;
+    transition:background 0.25s;
+  }
+  .process-step:hover { background:rgba(245,197,24,0.05); }
+  .step-num {
+    font-family:'Anton',sans-serif; font-size:3.8rem;
+    color:rgba(245,197,24,0.12); line-height:1; margin-bottom:0.5rem;
+    transition:color 0.3s;
+  }
+  .process-step:hover .step-num { color:rgba(245,197,24,0.25); }
+  .step-title { font-family:'Anton',sans-serif; font-size:1.1rem; color:var(--gold); margin-bottom:0.5rem; }
+  .step-desc { font-size:0.83rem; color:rgba(255,255,255,0.7); line-height:1.6; }
+
+  /* ── TESTIMONIALS ── */
+  .testi-grid {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:0; border:1.5px solid var(--border);
+  }
+  .testi-card {
+    padding:2rem 1.8rem; border:1px solid var(--border);
+    position:relative; transition:background 0.25s;
+  }
+  .testi-card:hover { background:rgba(245,197,24,0.04); }
+  .testi-quote-icon { margin-bottom:1rem; width:32px; height:32px; opacity:0.6; }
+  .testi-quote-icon svg { width:100%; height:100%; }
+  .testi-text { font-size:0.9rem; color:rgba(255,255,255,0.82); line-height:1.7; font-style:italic; margin-bottom:1.5rem; }
+  .testi-stars { display:flex; gap:3px; margin-bottom:1rem; }
+  .testi-star { width:14px; height:14px; }
+  .testi-star svg { width:100%; height:100%; }
+  .testi-author { display:flex; align-items:center; gap:0.8rem; }
+  .testi-avatar {
+    width:40px; height:40px; border-radius:50%;
+    background:var(--gold); display:flex; align-items:center; justify-content:center;
+    font-family:'Anton',sans-serif; font-size:1rem; color:var(--crimson-dark);
+    flex-shrink:0;
+  }
+  .testi-name { font-weight:700; font-size:0.88rem; color:var(--gold); }
+  .testi-role { font-size:0.75rem; color:rgba(255,255,255,0.55); margin-top:0.1rem; font-family:'Space Mono',monospace; }
+
+  /* ── CONTACT ── */
+  .contact-inner { text-align:center; }
+  .contact-inner .section-label { justify-content:center; }
+  .contact-inner .section-label::after { display:none; }
+  .contact-grid {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+    gap:0; max-width:720px; margin:0 auto 2.5rem;
+    border:1.5px solid var(--border);
+  }
+  .contact-card {
+    padding:2rem 1.5rem; text-decoration:none;
+    border:1px solid var(--border);
+    transition:background 0.25s, transform 0.25s;
+    display:block;
+  }
+  .contact-card:hover { background:rgba(245,197,24,0.07); transform:translateY(-3px); }
+  .contact-icon { width:36px; height:36px; margin:0 auto 0.9rem; }
+  .contact-icon svg { width:100%; height:100%; }
+  .contact-type { font-family:'Space Mono',monospace; font-size:0.68rem; color:var(--gold); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.4rem; text-align:center; }
+  .contact-val { color:var(--white); font-weight:600; font-size:0.92rem; word-break:break-all; text-align:center; }
+  .cta-tagline { font-family:'Anton',sans-serif; font-size:clamp(1.5rem,4vw,2.8rem); color:var(--gold); margin-bottom:0.5rem; }
+  .cta-sub { color:rgba(255,255,255,0.7); font-size:0.95rem; margin-bottom:2.5rem; }
+  .whatsapp-btn {
+    display:inline-flex; align-items:center; gap:0.7rem;
+    background:#25D366; color:#fff;
+    padding:1rem 2.2rem; font-weight:700; font-size:0.95rem;
+    letter-spacing:0.05em; text-transform:uppercase;
+    text-decoration:none; border-radius:3px;
+    transition:background 0.2s, transform 0.2s, box-shadow 0.2s;
+    animation:pulse 2.5s infinite;
+  }
+  .whatsapp-btn:hover { background:#1ebe5d; transform:translateY(-3px); box-shadow:0 8px 28px rgba(37,211,102,0.35); animation:none; }
+  .whatsapp-btn svg { width:22px; height:22px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background:var(--crimson-dark);
+    border-top:2px solid var(--gold);
+    padding:1.6rem 5%;
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:1rem;
+  }
+  .footer-logo { font-family:'Anton',sans-serif; font-size:1.1rem; color:var(--gold); letter-spacing:1px; }
+  .footer-note { font-size:0.75rem; color:rgba(255,255,255,0.45); font-family:'Space Mono',monospace; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:900px) {
+    .about-inner { grid-template-columns:1fr; gap:3rem; }
+    .process-steps { grid-template-columns:1fr 1fr; }
+    nav .nav-links { display:none; }
+  }
+  @media(max-width:560px) {
+    .process-steps { grid-template-columns:1fr; }
+    .hero-stats { gap:1.5rem; }
+    footer { flex-direction:column; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">MOHAMMED AYYAN</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#case-studies">Case Studies</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero dark-bg" id="home">
+  <div class="hero-bg-text">MA</div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow"><span class="hero-eyebrow-line"></span>Digital Marketing Freelancer</p>
+    <h1 class="hero-name">MOHAMMED<br>AYYAN</h1>
+    <p class="hero-title">Driving More Leads, Sales & Growth for Your Business</p>
+    <p class="hero-desc">Turning traffic into leads and leads into customers. I help businesses dominate search results, scale profitably with paid advertising, and build a strong digital presence that delivers long-term growth.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">4<span style="font-size:1.5rem">×</span></span>
+        <span class="stat-label">ROAS Delivered</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">10<span style="font-size:1.5rem">+</span></span>
+        <span class="stat-label">Businesses Scaled</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">6</span>
+        <span class="stat-label">Core Services</span>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="https://wa.me/918209197749?text=Hi%20Ayyan%2C%20I%20want%20to%20grow%20my%20business%20online!" class="btn-primary" target="_blank">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="#6B0000"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.532 5.86L.057 23.929l6.23-1.446A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 01-4.988-1.365l-.356-.212-3.698.858.88-3.596-.233-.371A9.787 9.787 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+        WhatsApp Me
+      </a>
+      <a href="#services" class="btn-outline">See Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="alt-bg">
+  <p class="section-label reveal">What I Do</p>
+  <h2 class="section-title reveal reveal-delay-1">CORE SERVICES</h2>
+  <p class="section-sub reveal reveal-delay-2">End-to-end digital marketing built for small businesses — from ranking on Google to converting every rupee of ad spend into real revenue.</p>
+  <div class="services-grid">
+
+    <div class="service-card reveal">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="14" stroke="#F5C518" stroke-width="3"/>
+          <line x1="32" y1="32" x2="44" y2="44" stroke="#F5C518" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="22" cy="22" r="7" stroke="rgba(245,197,24,0.4)" stroke-width="2" stroke-dasharray="3 3"/>
+        </svg>
+      </div>
+      <p class="service-title">SEO</p>
+      <p class="service-desc">Dominate search results and drive sustainable organic traffic. I audit, optimize, and build authority that lasts — getting your business found when it matters most.</p>
+      <div class="service-tags">
+        <span class="tag">Local SEO</span><span class="tag">Website SEO</span><span class="tag">GEO</span><span class="tag">GMB</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-1">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="8" width="36" height="28" rx="3" stroke="#F5C518" stroke-width="3"/>
+          <path d="M16 44h16M24 36v8" stroke="#F5C518" stroke-width="3" stroke-linecap="round"/>
+          <path d="M14 22l5 5 10-10" stroke="#F5C518" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <p class="service-title">GMB MANAGEMENT</p>
+      <p class="service-desc">Full Google Business Profile optimization and ongoing management — keeping your local presence visible, accurate, and conversion-ready every single day.</p>
+      <div class="service-tags">
+        <span class="tag">Profile Optimization</span><span class="tag">Review Strategy</span><span class="tag">Local Pack</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-2">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 36L18 16l8 12 6-8 10 16" stroke="#F5C518" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="39" cy="12" r="5" stroke="#F5C518" stroke-width="2.5"/>
+          <path d="M37 12h4M39 10v4" stroke="#F5C518" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="service-title">GOOGLE ADS (SEM)</p>
+      <p class="service-desc">Strategic paid search campaigns that appear at the exact moment customers are ready to buy — maximizing every rupee and targeting buyers, not browsers.</p>
+      <div class="service-tags">
+        <span class="tag">Search Ads</span><span class="tag">Shopping Ads</span><span class="tag">Bid Strategy</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-1">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="6" width="28" height="36" rx="4" stroke="#F5C518" stroke-width="3"/>
+          <rect x="15" y="12" width="18" height="10" rx="2" stroke="#F5C518" stroke-width="2"/>
+          <circle cx="24" cy="36" r="3" stroke="#F5C518" stroke-width="2"/>
+          <path d="M18 28h12" stroke="rgba(245,197,24,0.5)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="service-title">META ADS</p>
+      <p class="service-desc">Facebook and Instagram campaigns built for real ROI — precise audience targeting, scroll-stopping creatives, and relentless A/B testing to find what converts.</p>
+      <div class="service-tags">
+        <span class="tag">Facebook Ads</span><span class="tag">Instagram Ads</span><span class="tag">Retargeting</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-2">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="10" width="40" height="28" rx="3" stroke="#F5C518" stroke-width="3"/>
+          <path d="M4 18h40" stroke="#F5C518" stroke-width="2"/>
+          <circle cx="11" cy="14" r="2" fill="#F5C518"/>
+          <circle cx="18" cy="14" r="2" fill="rgba(245,197,24,0.5)"/>
+          <path d="M16 28l4-6 6 8 4-4 6 6" stroke="#F5C518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <p class="service-title">WORDPRESS DEV</p>
+      <p class="service-desc">Fast, SEO-ready websites that look professional and convert visitors into leads — built, maintained, and optimized for peak performance on every device.</p>
+      <div class="service-tags">
+        <span class="tag">Web Design</span><span class="tag">Speed Optimization</span><span class="tag">Maintenance</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-3">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="8" width="40" height="32" rx="4" stroke="#F5C518" stroke-width="3"/>
+          <path d="M4 16l20 14 20-14" stroke="#F5C518" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 30l-6 8M34 30l6 8" stroke="rgba(245,197,24,0.45)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="38" cy="12" r="6" fill="var(--crimson-dark,#6B0000)" stroke="#F5C518" stroke-width="2"/>
+          <path d="M35 12h6M38 9v6" stroke="#F5C518" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="service-title">EMAIL MARKETING</p>
+      <p class="service-desc">Strategic email campaigns that nurture leads, retain customers, and drive repeat revenue — from list building and automation to copywriting and performance tracking.</p>
+      <div class="service-tags">
+        <span class="tag">Campaign Setup</span><span class="tag">Automation</span><span class="tag">Copywriting</span><span class="tag">List Building</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="dark-bg">
+  <p class="section-label reveal">Proof in Numbers</p>
+  <h2 class="section-title reveal reveal-delay-1">RESULTS THAT SPEAK</h2>
+  <p class="section-sub reveal reveal-delay-2">Real outcomes for real small businesses — not vanity metrics, but measurable growth that matters to the bottom line.</p>
+  <div class="results-grid reveal reveal-delay-3">
+    <div class="result-card">
+      <span class="result-num">4<span class="result-unit">×</span></span>
+      <span class="result-label">Average ROAS on Paid Ads</span>
+    </div>
+    <div class="result-card">
+      <span class="result-num">10<span class="result-unit">+</span></span>
+      <span class="result-label">Small Businesses Managed</span>
+    </div>
+    <div class="result-card">
+      <span class="result-num">#1</span>
+      <span class="result-label">Local Pack Rankings Achieved</span>
+    </div>
+    <div class="result-card">
+      <span class="result-num">↑5<span class="result-unit">x</span></span>
+      <span class="result-label">More Google Maps Visibility</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="base-bg">
+  <div class="about-inner">
+    <div class="about-text">
+      <p class="section-label reveal">Who I Am</p>
+      <h2 class="section-title reveal reveal-delay-1">ABOUT ME</h2>
+      <p class="reveal reveal-delay-2">I'm <strong>Mohammed Ayyan</strong>, a BBA student with a passion for digital marketing that turned into a full-fledged freelance career. I don't just run campaigns — I partner with small businesses to build digital systems that consistently generate revenue.</p>
+      <p class="reveal reveal-delay-3">Working with <strong>10+ clients</strong> across multiple industries, I've learned that every business has unique challenges. My approach combines data-driven strategy with creative execution to deliver results that actually move the needle.</p>
+      <div class="about-highlights reveal reveal-delay-4">
+        <div class="highlight">
+          <span class="highlight-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z" stroke="#F5C518" stroke-width="2" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="highlight-text"><strong>BBA Student</strong>Business acumen meets marketing execution — grounded in real academic and practical experience.</div>
+        </div>
+        <div class="highlight">
+          <span class="highlight-icon">
+            <svg viewBox="0 0 24 24" fill="none"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" stroke="#F5C518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="16 7 22 7 22 13" stroke="#F5C518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="highlight-text"><strong>4× ROAS Achieved</strong>Consistently proven ability to turn ad spend into measurable revenue for clients.</div>
+        </div>
+        <div class="highlight">
+          <span class="highlight-icon">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#F5C518" stroke-width="2"/><path d="M8 12l3 3 5-5" stroke="#F5C518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="highlight-text"><strong>Long-term Growth Partner</strong>Not a one-off gig. I build lasting strategies that keep delivering results month after month.</div>
+        </div>
+      </div>
+    </div>
+    <div class="skills-box reveal reveal-delay-2">
+      <p class="skills-title">SKILL PROFICIENCY</p>
+      <div class="skill-row">
+        <div class="skill-row-label"><span>SEO &amp; Local SEO</span><span>95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-row-label"><span>Google Ads (SEM)</span><span>90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-row-label"><span>Meta Ads</span><span>92%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-row-label"><span>GMB Management</span><span>95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-row-label"><span>WordPress Dev</span><span>85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-row-label"><span>Analytics &amp; Reporting</span><span>88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-row-label"><span>Email Marketing</span><span>87%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="87"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="alt-bg">
+  <p class="section-label reveal">How I Work</p>
+  <h2 class="section-title reveal reveal-delay-1">MY PROCESS</h2>
+  <p class="section-sub reveal reveal-delay-2">A clear, collaborative approach that takes you from discovery to measurable results — no guesswork, no fluff.</p>
+  <div class="process-steps reveal reveal-delay-3">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <p class="step-title">DISCOVERY</p>
+      <p class="step-desc">Deep-dive into your business, audience, competition, and current digital presence to understand where you stand and where the opportunity lies.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <p class="step-title">STRATEGY</p>
+      <p class="step-desc">Build a custom roadmap — the right channels, right message, right budget allocation — designed specifically to hit your goals.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <p class="step-title">EXECUTION</p>
+      <p class="step-desc">Launch campaigns, optimize content, run ads, and build your online presence with precision and speed — no delays.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <p class="step-title">OPTIMIZE</p>
+      <p class="step-desc">Track every metric, eliminate what's underperforming, and double down on what works — relentlessly improving results.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">05</div>
+      <p class="step-title">REPORT</p>
+      <p class="step-desc">Clear, honest monthly reporting. You'll always know exactly what's happening and what impact it's having on your business.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">06</div>
+      <p class="step-title">SCALE</p>
+      <p class="step-desc">Once the foundation works, we scale — more reach, more leads, bigger ROAS, and sustained growth month over month.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<style>
+  .cs-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); border:1.5px solid var(--border); }
+  .cs-card { border:1px solid var(--border); padding:2.2rem 2rem; position:relative; overflow:hidden; transition:background 0.25s; }
+  .cs-card:hover { background:rgba(245,197,24,0.04); }
+  .cs-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--gold-dark),var(--gold)); transform:scaleX(0); transform-origin:left; transition:transform 0.4s ease; }
+  .cs-card:hover::before { transform:scaleX(1); }
+  .cs-number { font-family:'Anton',sans-serif; font-size:4.5rem; color:rgba(245,197,24,0.08); line-height:1; position:absolute; top:1rem; right:1.5rem; pointer-events:none; }
+  .cs-service-badge { display:inline-flex; align-items:center; gap:0.4rem; background:rgba(245,197,24,0.12); border:1px solid rgba(245,197,24,0.35); color:var(--gold); padding:0.25rem 0.75rem; font-family:'Space Mono',monospace; font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:1.4rem; }
+  .cs-industry { font-family:'Space Mono',monospace; font-size:0.68rem; color:rgba(255,255,255,0.45); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.6rem; }
+  .cs-title { font-family:'Anton',sans-serif; font-size:1.4rem; color:var(--white); margin-bottom:1.2rem; line-height:1.15; }
+  .cs-block { margin-bottom:1.2rem; }
+  .cs-block-label { font-size:0.68rem; font-family:'Space Mono',monospace; color:var(--gold); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:0.3rem; }
+  .cs-block-text { font-size:0.87rem; color:rgba(255,255,255,0.78); line-height:1.65; }
+  .cs-divider { height:1px; background:var(--border); margin:1.4rem 0; }
+  .cs-metrics { display:flex; gap:1.5rem; flex-wrap:wrap; }
+  .cs-metric { display:flex; flex-direction:column; }
+  .cs-metric-num { font-family:'Anton',sans-serif; font-size:2rem; color:var(--gold); line-height:1; }
+  .cs-metric-label { font-size:0.7rem; color:rgba(255,255,255,0.6); font-weight:600; text-transform:uppercase; letter-spacing:0.05em; margin-top:0.15rem; }
+</style>
+
+<section id="case-studies" class="dark-bg">
+  <p class="section-label reveal">Real Work. Real Results.</p>
+  <h2 class="section-title reveal reveal-delay-1">CASE STUDIES</h2>
+  <p class="section-sub reveal reveal-delay-2">Not claims — documented outcomes from actual campaigns run for real small businesses.</p>
+
+  <div class="cs-grid">
+
+    <!-- CASE STUDY 1 -->
+    <div class="cs-card reveal">
+      <div class="cs-number">01</div>
+      <p class="cs-industry">Logistics &amp; Moving</p>
+      <div class="cs-service-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#F5C518" stroke-width="2"/><path d="M17 17l4 4" stroke="#F5C518" stroke-width="2" stroke-linecap="round"/></svg>
+        Local SEO + GMB Management
+      </div>
+      <h3 class="cs-title">100+ Inbound Calls for a Packers &amp; Movers Business</h3>
+      <div class="cs-block">
+        <p class="cs-block-label">The Challenge</p>
+        <p class="cs-block-text">The client had zero online visibility. Despite being operational for years, they weren't appearing in local Google searches and were losing business to competitors who ranked in the Local Pack.</p>
+      </div>
+      <div class="cs-block">
+        <p class="cs-block-label">What I Did</p>
+        <p class="cs-block-text">Fully optimized their Google Business Profile — categories, service areas, photos, Q&amp;A, and review strategy. Combined with targeted Local SEO: citation building, NAP consistency, and location-specific keyword optimization on their website.</p>
+      </div>
+      <div class="cs-divider"></div>
+      <div class="cs-metrics">
+        <div class="cs-metric">
+          <span class="cs-metric-num">100<span style="font-size:1.2rem">+</span></span>
+          <span class="cs-metric-label">Inbound Calls Generated</span>
+        </div>
+        <div class="cs-metric">
+          <span class="cs-metric-num">0</span>
+          <span class="cs-metric-label">Paid Ad Spend</span>
+        </div>
+        <div class="cs-metric">
+          <span class="cs-metric-num">Top 3</span>
+          <span class="cs-metric-label">Local Pack Ranking</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE STUDY 2 -->
+    <div class="cs-card reveal reveal-delay-1">
+      <div class="cs-number">02</div>
+      <p class="cs-industry">Business Consulting · Dubai</p>
+      <div class="cs-service-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="#F5C518" stroke-width="2"/><circle cx="12" cy="9" r="2.5" stroke="#F5C518" stroke-width="2"/></svg>
+        GMB Management + Local SEO
+      </div>
+      <h3 class="cs-title">Ranked a Business Setup Consultant on a Competitive Dubai Keyword</h3>
+      <div class="cs-block">
+        <p class="cs-block-label">The Challenge</p>
+        <p class="cs-block-text">Dubai's business setup consulting market is fiercely competitive — dominated by established agencies with large marketing budgets. The client needed to rank on a high-intent local keyword with no prior GMB presence.</p>
+      </div>
+      <div class="cs-block">
+        <p class="cs-block-label">What I Did</p>
+        <p class="cs-block-text">Built and fully optimized the GMB profile from scratch. Executed a focused GEO and Local SEO strategy targeting the specific Dubai keyword — structured the profile, service listings, and geo-signals to compete and break through in a high-value international market.</p>
+      </div>
+      <div class="cs-divider"></div>
+      <div class="cs-metrics">
+        <div class="cs-metric">
+          <span class="cs-metric-num">#1</span>
+          <span class="cs-metric-label">GMB Keyword Ranking</span>
+        </div>
+        <div class="cs-metric">
+          <span class="cs-metric-num">Dubai</span>
+          <span class="cs-metric-label">Competitive Market</span>
+        </div>
+        <div class="cs-metric">
+          <span class="cs-metric-num">Intl.</span>
+          <span class="cs-metric-label">Market Reached</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE STUDY 3 -->
+    <div class="cs-card reveal reveal-delay-2">
+      <div class="cs-number">03</div>
+      <p class="cs-industry">Small Business · Meta Ads</p>
+      <div class="cs-service-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="5" y="2" width="14" height="20" rx="3" stroke="#F5C518" stroke-width="2"/><rect x="8" y="6" width="8" height="5" rx="1" stroke="#F5C518" stroke-width="1.5"/><circle cx="12" cy="17" r="1.5" stroke="#F5C518" stroke-width="1.5"/></svg>
+        Meta Ads (Facebook &amp; Instagram)
+      </div>
+      <h3 class="cs-title">39 Leads in 2 Days on ₹1,000 Total Ad Spend</h3>
+      <div class="cs-block">
+        <p class="cs-block-label">The Challenge</p>
+        <p class="cs-block-text">The client needed leads fast but had a very tight budget of ₹500/day. The goal was to generate real, qualified inquiries — not just impressions or clicks — in the shortest time possible.</p>
+      </div>
+      <div class="cs-block">
+        <p class="cs-block-label">What I Did</p>
+        <p class="cs-block-text">Built a laser-targeted Meta Ads campaign with precise audience segmentation, a high-converting ad creative, and a direct message objective to drive WhatsApp and Instagram DM inquiries. Monitored and optimized in real time to stretch every rupee.</p>
+      </div>
+      <div class="cs-divider"></div>
+      <div class="cs-metrics">
+        <div class="cs-metric">
+          <span class="cs-metric-num">39</span>
+          <span class="cs-metric-label">Messages in 2 Days</span>
+        </div>
+        <div class="cs-metric">
+          <span class="cs-metric-num">₹25</span>
+          <span class="cs-metric-label">Cost Per Lead</span>
+        </div>
+        <div class="cs-metric">
+          <span class="cs-metric-num">₹1K</span>
+          <span class="cs-metric-label">Total Ad Spend</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE STUDY 4 -->
+    <div class="cs-card reveal reveal-delay-1">
+      <div class="cs-number">04</div>
+      <p class="cs-industry">Professional Services · Meta Ads</p>
+      <div class="cs-service-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="5" y="2" width="14" height="20" rx="3" stroke="#F5C518" stroke-width="2"/><rect x="8" y="6" width="8" height="5" rx="1" stroke="#F5C518" stroke-width="1.5"/><circle cx="12" cy="17" r="1.5" stroke="#F5C518" stroke-width="1.5"/></svg>
+        Meta Ads (Facebook &amp; Instagram)
+      </div>
+      <h3 class="cs-title">4× ROAS — ₹5,000 Spend Generated Up to ₹40,000 in Revenue</h3>
+      <div class="cs-block">
+        <p class="cs-block-label">The Challenge</p>
+        <p class="cs-block-text">A professional services business was struggling to acquire clients consistently through organic channels alone. They needed a reliable paid strategy that would bring in qualified leads and convert them into paying customers — without wasting budget on the wrong audience.</p>
+      </div>
+      <div class="cs-block">
+        <p class="cs-block-label">What I Did</p>
+        <p class="cs-block-text">Designed a full-funnel Meta Ads campaign — starting with awareness creatives to build trust, followed by a retargeting layer targeting warm audiences with a direct conversion objective. Refined audience targeting to reach decision-makers, kept creative messaging focused on the client's specific value proposition, and continuously optimized placements and bids to maximize every rupee of the ₹5,000 budget.</p>
+      </div>
+      <div class="cs-divider"></div>
+      <div class="cs-metrics">
+        <div class="cs-metric">
+          <span class="cs-metric-num">4<span style="font-size:1.2rem">×</span></span>
+          <span class="cs-metric-label">Return on Ad Spend</span>
+        </div>
+        <div class="cs-metric">
+          <span class="cs-metric-num">₹40K</span>
+          <span class="cs-metric-label">Revenue Generated</span>
+        </div>
+        <div class="cs-metric">
+          <span class="cs-metric-num">₹5K</span>
+          <span class="cs-metric-label">Total Ad Spend</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="base-bg">
+  <div class="contact-inner">
+    <p class="section-label reveal">Get In Touch</p>
+    <h2 class="section-title reveal reveal-delay-1">LET'S GROW YOUR BUSINESS</h2>
+    <p class="cta-sub reveal reveal-delay-2">Ready to 4× your returns? Drop me a WhatsApp — let's talk strategy in minutes.</p>
+    <div class="contact-grid reveal reveal-delay-3">
+      <a href="https://wa.me/918209197749?text=Hi%20Ayyan%2C%20I%20want%20to%20grow%20my%20business%20online!" class="contact-card" target="_blank">
+        <div class="contact-icon" style="display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 24 24" fill="none" width="36" height="36"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="#25D366"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.532 5.86L.057 23.929l6.23-1.446A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 01-4.988-1.365l-.356-.212-3.698.858.88-3.596-.233-.371A9.787 9.787 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z" fill="#25D366"/></svg>
+        </div>
+        <p class="contact-type">WhatsApp</p>
+        <p class="contact-val">+91 82091 97749</p>
+      </a>
+      <a href="mailto:mohammedayyan885@gmail.com" class="contact-card">
+        <div class="contact-icon" style="display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 36 36" fill="none" width="36" height="36"><rect x="3" y="8" width="30" height="22" rx="3" stroke="#F5C518" stroke-width="2.2"/><path d="M3 11l15 11L33 11" stroke="#F5C518" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </div>
+        <p class="contact-type">Email</p>
+        <p class="contact-val">mohammedayyan885@gmail.com</p>
+      </a>
+    </div>
+    <a href="https://wa.me/918209197749?text=Hi%20Ayyan%2C%20I%20want%20to%20grow%20my%20business%20online!" class="whatsapp-btn reveal reveal-delay-4" target="_blank">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.532 5.86L.057 23.929l6.23-1.446A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 01-4.988-1.365l-.356-.212-3.698.858.88-3.596-.233-.371A9.787 9.787 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+      Chat on WhatsApp Now
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">MOHAMMED AYYAN</span>
+  <span class="footer-note">Digital Marketing Freelancer · © 2026</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Skill bars animate on scroll
+  const skillFills = document.querySelectorAll('.skill-fill');
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const w = e.target.getAttribute('data-width');
+        e.target.style.width = w + '%';
+      }
+    });
+  }, { threshold: 0.3 });
+  skillFills.forEach(el => skillObserver.observe(el));
+
+  // Active nav link highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
